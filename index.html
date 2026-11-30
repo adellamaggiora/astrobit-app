@@ -466,6 +466,7 @@ const S = {
   src: ["val", "all", "boil"].includes(store.get("fonte", "all")) ? store.get("fonte", "all") : "all", /* predefinito: validati e bollitore; chiave nuova perché il vecchio "src" salvato non blocchi il nuovo default */
   corsi: new Set(store.get("corsi2", store.get("corso", "*") === "*" ? [] : [store.get("corso", "*")])),
   tipi: new Set(store.get("tipi", [])), tags: new Set(), lvl: 0, q: "", sort: ((v) => (["titolo", "tipo", "corso", "stato"].includes(v) ? v : "titolo"))(store.get("sort", "titolo")), dir: 1, group: "none", limit: LIST_STEP, aq: "",
+  sez: new Set(store.get("fsez", [])), /* sezioni scelte in Esplora; valgono solo per le galassie selezionate */
   flashMode: ["weak", "all", "path"].includes(store.get("fmode", "weak")) ? store.get("fmode", "weak") : "weak",
   saveLv: true, /* i livelli si salvano sempre nel browser */
   g: { labels: true, dmax: 1, /* grafo generale: si illuminano solo i vicini diretti; per le catene c'è la vista dell'atomo */ dir: "both", focus: null },
@@ -738,6 +739,20 @@ function atomsIn(o) {
   });
   return out;
 }
+/* filtro sezione di Esplora: dipende dalle galassie scelte; "none" = stelle senza sezione in quelle galassie */
+const SEZ_NONE = "none";
+function sezList() {
+  const sel = selCorsi(); if (!sel.size) return [];
+  return D.corsiList.filter((c) => sel.has(c.id)).flatMap((c) => c.sezioni.slice().sort((a, b) => a.ordine - b.ordine || collator.compare(a.nome, b.nome)));
+}
+const selSez = () => { const ok = new Set(sezList().map((x) => x.id)); ok.add(SEZ_NONE); return selCorsi().size ? new Set([...S.sez].filter((id) => ok.has(id))) : new Set(); };
+const sezOf = (a, sel) => a.sezioni.filter((id) => { const x = D.sezioni.get(id); return x && sel.has(x.corso); });
+function sezOk(a, sz) {
+  if (!sz.size) return true;
+  const own = sezOf(a, selCorsi());
+  return own.length ? own.some((id) => sz.has(id)) : sz.has(SEZ_NONE);
+}
+const flashAtoms = () => { const sz = selSez(); return atomsIn().filter((a) => sezOk(a, sz)); };
 const srcCount = (corso) => { let v = 0, b = 0; D.atoms.forEach((a) => { if (corsoOk(a, corso)) { a.valid ? v++ : b++; } }); return { v, b }; };
 
 /* ============ indice per token (cerca + audit) ============ */
@@ -983,8 +998,8 @@ function renderFline() {
 }
 /* un filtro è cambiato: si aggiorna la vista corrente senza toccare il campo di ricerca */
 function onFilterChange(openId) {
-  S.session = null; S.limit = LIST_STEP;
-  store.set("corsi2", [...S.corsi]); store.set("tipi", [...S.tipi]);
+  S.session = null; S.limit = LIST_STEP; S.sez = selSez();
+  store.set("corsi2", [...S.corsi]); store.set("fsez", [...S.sez]); store.set("tipi", [...S.tipi]);
   renderChrome();
   if (openId) { const d = $("#" + openId); if (d) d.open = true; }
   if (S.tab === "grafo" && G.cv) { refreshGraph(); updateCrawlUI(); if (!S.g.focus) ensureCrawl(); }
@@ -1836,7 +1851,7 @@ function pathSort(list) {
   D.corsiList.forEach((c) => { c.sezioni.slice().sort((a, b) => a.ordine - b.ordine).forEach((s) => take(s.atoms.filter((a) => a.corsi.includes(c.id)))); take(c.atoms); });
   take(list); return out;
 }
-function queueFor(mode) { const v = atomsIn(); return mode === "weak" ? weakSort(v).slice(0, WEAK_N) : mode === "path" ? pathSort(v) : weakSort(v); }
+function queueFor(mode) { const v = flashAtoms(); return mode === "weak" ? weakSort(v).slice(0, WEAK_N) : mode === "path" ? pathSort(v) : weakSort(v); }
 function buildSession(cards, label) { return { label, queue: cards.map((c) => ({ c, practice: false })), idx: 0, revealed: false, total: cards.length, graded: 0, stats: { know: 0, unsure: 0, fail: 0 }, missed: [] }; }
 function newSession() { S.session = buildSession(queueFor(S.flashMode), S.flashMode); prefetch(); }
 const cur = () => { const s = S.session; return s && s.idx < s.queue.length ? s.queue[s.idx] : null; };
@@ -1898,17 +1913,29 @@ function patchBack(c) { const it = cur(), el = $("#backBody"); if (it && it.c ==
 V.flash = () => {
   if (!S.session) newSession();
   const base = atomsIn({ tipi: null, text: false }), tc = new Map(); base.forEach((a) => tc.set(a.tipo, (tc.get(a.tipo) || 0) + 1));
-  const tipi = [...new Set([...TIPI, ...tc.keys()])].filter((t) => tc.has(t)), v = atomsIn();
+  const tipi = [...new Set([...TIPI, ...tc.keys()])].filter((t) => tc.has(t)), v = flashAtoms();
   viewAfter = renderFlashParts;
   /* opzioni in una riga sotto le schede, niente colonna laterale */
   return '<div class="stack"><div class="fopts"><div class="seg" role="group" aria-label="Modalità">' +
     [["weak", "Più deboli", Math.min(WEAK_N, v.length)], ["all", "Tutte", v.length], ["path", "Ordine del percorso", v.length]].map((m) => '<button type="button" data-act="fmode" data-v="' + m[0] + '" aria-pressed="' + (S.flashMode === m[0]) + '">' + m[1] + '<span class="c">' + m[2] + "</span></button>").join("") + "</div>" +
-    "</div>" +
+    sezPicker() + "</div>" +
     '<section id="fov"></section><section id="study"></section><section id="weak"></section></div>';
 };
+/* tendina Sezione: compare solo dopo aver scelto almeno una galassia, con le sole sezioni di quelle galassie */
+function sezPicker() {
+  const corsi = D.corsiList.filter((c) => selCorsi().has(c.id)); if (!corsi.length) return "";
+  const sz = selSez(), base = atomsIn(), cnt = new Map(), many = corsi.length > 1;
+  base.forEach((a) => { const own = sezOf(a, selCorsi()); if (!own.length) cnt.set(SEZ_NONE, (cnt.get(SEZ_NONE) || 0) + 1); own.forEach((id) => cnt.set(id, (cnt.get(id) || 0) + 1)); });
+  const lab = !sz.size ? "Tutte" : sz.size === 1 ? ([...sz][0] === SEZ_NONE ? "Senza sezione" : (D.sezioni.get([...sz][0]) || {}).nome) : sz.size + " sezioni";
+  const row = (id, nome) => { const n = cnt.get(id) || 0; return "<label" + (n ? "" : ' class="empty"') + '><input type="checkbox" data-pz="' + id + '"' + (sz.has(id) ? " checked" : "") + "><span>" + esc(nome) + '</span><span class="c">' + n + "</span></label>"; };
+  return '<details class="cpick" id="zpick"><summary' + (sz.size ? ' class="on"' : "") + '><span class="k">Sezione</span><span class="v">' + esc(lab || "") + '</span></summary><div class="cpanel" role="group" aria-label="Sezioni da studiare">' +
+    '<label class="call"><input type="checkbox" data-pz="*"' + (!sz.size ? " checked" : "") + "><span>Tutte le sezioni</span></label>" +
+    corsi.map((c) => (many ? '<div class="cy">' + esc(c.nome) + "</div>" : "") + c.sezioni.slice().sort((a, b) => a.ordine - b.ordine || collator.compare(a.nome, b.nome)).map((x) => row(x.id, x.nome)).join("")).join("") +
+    (cnt.get(SEZ_NONE) || sz.has(SEZ_NONE) ? row(SEZ_NONE, "Senza sezione") : "") + "</div></details>";
+}
 function renderFlashParts() { renderFOv(); renderStudy(); renderWeak(); }
 function renderFOv() {
-  const el = $("#fov"); if (!el) return; const v = atomsIn(), d = distr(v), avg = v.length ? v.reduce((a, c) => a + c.livello, 0) / v.length : 0;
+  const el = $("#fov"); if (!el) return; const v = flashAtoms(), d = distr(v), avg = v.length ? v.reduce((a, c) => a + c.livello, 0) / v.length : 0;
   el.innerHTML = '<div class="bar" role="img" aria-label="Distribuzione per livello">' + [1, 2, 3, 4, 5].map((k) => d[k] ? '<i style="flex:' + d[k] + ';background:var(--lv' + k + ')"></i>' : "").join("") + '</div><div class="legend">' + [1, 2, 3, 4, 5].map((k) => '<span><b style="background:var(--lv' + k + ')"></b>Livello ' + k + " · " + d[k] + "</span>").join("") + '</div><p class="note"><button class="ghost sm" type="button" data-act="resetLv"' + (resetScope().some((a) => a.livello !== 1) ? "" : " disabled") + ' title="I livelli stanno solo in questo browser">Azzera livelli · ' + esc(resetLabel()) + "</button></p>";
 }
 function renderStudy() {
@@ -1931,7 +1958,7 @@ function renderStudy() {
   typeset(el);
 }
 function renderWeak() {
-  const el = $("#weak"); if (!el) return; const v = atomsIn(); if (!v.length) { el.innerHTML = ""; return; }
+  const el = $("#weak"); if (!el) return; const v = flashAtoms(); if (!v.length) { el.innerHTML = ""; return; }
   const list = v.slice().sort((a, b) => a.livello - b.livello || collator.compare(a.titolo, b.titolo)).slice(0, 8);
   el.innerHTML = '<h2 class="sec">Da rafforzare</h2><div class="bk-wrap"><table class="bk"><thead><tr><th>Carta</th><th class="opt-col">Galassia</th><th>Livello</th></tr></thead><tbody>' +
     list.map((c) => '<tr tabindex="0" data-act="focus" data-id="' + c.id + '"' + (cur() && cur().c === c ? ' style="font-weight:600"' : "") + '><td class="t">' + glyph(c) + titleHtml(c.titolo) + '</td><td class="opt-col">' + esc(corsiNames(c).join(", ")) + "</td><td>" + dots(c.livello) + "</td></tr>").join("") + "</tbody></table></div>";
@@ -2183,6 +2210,11 @@ document.addEventListener("change", (e) => {
   if (t.dataset && t.dataset.ps) {
     S.src = t.dataset.ps; store.set("fonte", S.src); if (S.g.focus && !srcOk(D.atoms.get(S.g.focus) || {})) S.g.focus = null;
     const d = $("#spick"); if (d) d.open = false; onFilterChange(); renderDrawer(); return;
+  }
+  if (t.dataset && t.dataset.pz) {
+    const v = t.dataset.pz;
+    if (v === "*") S.sez = new Set(); else { const cur = selSez(); cur.has(v) ? cur.delete(v) : cur.add(v); S.sez = cur; }
+    store.set("fsez", [...S.sez]); S.session = null; renderView(); const d = $("#zpick"); if (d) d.open = true; return;
   }
   if (t.dataset && t.dataset.pt) {
     const v = t.dataset.pt;
