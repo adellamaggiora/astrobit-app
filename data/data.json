@@ -1,6 +1,6 @@
 {
-"generatedAt": "2026-12-03T19:41:21.729Z",
-"hash": "724eaf2d0f5e723a963c37fc6607e74c21e3eeb4e994da4617266f177b19c6b2",
+"generatedAt": "2026-12-04T10:21:21.725Z",
+"hash": "263175d062962f6bd3c23360ae90b0d5024907de0c137c63b1107b49a88e216a",
 "atomi": [
 {"url":"https://www.notion.so/04fb7f836c434aba826ffac28758caf8","Nome":"microarchitettura","Tipologia":"Definizione 💡","Tag":["processore","datapath","ISA","memorie interne"],"📚 Corsi":["https://www.notion.so/2af752f1f8bc80459d18d70e066c92cb"],"Sezione":["https://www.notion.so/f820bfbe08c948b2b57577e19bb6c104"],"Revisione Andrea":"__YES__","Revisione Omar":"__YES__","Revisione AI":"__NO__","_edited":"2026-11-26T00:10:00.000Z"},
 {"url":"https://www.notion.so/071d53bcfccb4597a4e23c3cf5e18791","Nome":"CMP (compare) in ARMv7","Tipologia":"Definizione 💡","Tag":["confrontare","costrutto","assembly","assembler","comparazione"],"📚 Corsi":["https://www.notion.so/2af752f1f8bc80459d18d70e066c92cb"],"Sezione":["https://www.notion.so/825e9c73947d46989e310445d68d3bc5"],"Revisione Andrea":"__YES__","Revisione Omar":"__YES__","Revisione AI":"__NO__","_edited":"2026-11-23T15:19:00.000Z"},
@@ -1488,7 +1488,7 @@
 {"url":"https://www.notion.so/41f752f1f8bc8178a00ee85173182c9f","Nome":"domande orale Mencarelli","Tipologia":"Esame","Corso":["https://www.notion.so/2a0752f1f8bc8166b6afd26436958985"],"_edited":"2026-11-21T09:49:00.000Z"},
 {"url":"https://www.notion.so/420752f1f8bc80ce8698d710bacf1899","Nome":"report testing REBU","Tipologia":"Appunti","Corso":["https://www.notion.so/f38cff5063bf4cd2b670311bc7c6b642"],"_edited":"2026-11-22T22:34:00.000Z"},
 {"url":"https://www.notion.so/423752f1f8bc8011a755ff40d180c79d","Nome":"Dispensa_Piano_Accesso_Fisico","Tipologia":"Dispensa","Corso":["https://www.notion.so/3c3752f1f8bc8024ac99f6e42e0e6a98"],"_edited":"2026-11-25T11:04:00.000Z"},
-{"url":"https://www.notion.so/423752f1f8bc802db70be6f01603525c","Nome":"domande_manzini_finale","Tipologia":"Esame","Corso":["https://www.notion.so/2a0752f1f8bc8176bb7ccf0b90a434f3"],"_edited":"2026-11-25T08:53:00.000Z"},
+{"url":"https://www.notion.so/423752f1f8bc802db70be6f01603525c","Nome":"domande_manzini_finale","Tipologia":"Esame","Corso":["https://www.notion.so/2a0752f1f8bc8176bb7ccf0b90a434f3"],"_edited":"2026-12-04T09:59:00.000Z"},
 {"url":"https://www.notion.so/424752f1f8bc80009fe4dc5fed9094d1","Nome":"dispense di statistica","Tipologia":"Dispensa","Corso":["https://www.notion.so/7179adeb659b428cb21fff804fa54e2d"],"_edited":"2026-11-26T13:45:00.000Z"},
 {"url":"https://www.notion.so/424752f1f8bc8046856ddc38746eb66b","Nome":"crittografia - risoluzione prove di esame","Tipologia":"Esame","Corso":["https://www.notion.so/9d1ce036a2c34e9c88d32f3c50197e21"],"_edited":"2026-11-26T13:44:00.000Z"},
 {"url":"https://www.notion.so/424752f1f8bc80479406dfaee9510f1e","Nome":"esercizi di statistica","Tipologia":"Esercizio","Corso":["https://www.notion.so/7179adeb659b428cb21fff804fa54e2d"],"_edited":"2026-11-26T13:46:00.000Z"},
@@ -1496,6 +1496,9 @@
 {"url":"https://www.notion.so/424752f1f8bc807eac92e3ae3fcfa6cf","Nome":"Ricerca operativa appunti omar (algoritmi per orale)","Tipologia":"Appunti","Corso":["https://www.notion.so/2a0752f1f8bc8166b6afd26436958985"],"_edited":"2026-11-26T13:22:00.000Z"},
 {"url":"https://www.notion.so/424752f1f8bc80d787a9ee05ee153520","Nome":"introduzione al calcolo delle probabilità e all’inferenza statistica","Tipologia":"Libro","Corso":["https://www.notion.so/7179adeb659b428cb21fff804fa54e2d"],"_edited":"2026-11-26T13:46:00.000Z"},
 {"url":"https://www.notion.so/424752f1f8bc80e38737cdcac3ea49bd","Nome":"transazioni, concorrenza e affidabilità","Tipologia":"Dispensa","Corso":["https://www.notion.so/3c3752f1f8bc8024ac99f6e42e0e6a98"],"_edited":"2026-11-26T13:21:00.000Z"},
+{"url":"https://www.notion.so/42c752f1f8bc805faef5e58840ba7b5c","Nome":"cheatsheet java","Tipologia":"Cheatsheet","Corso":["https://www.notion.so/2a0752f1f8bc8176bb7ccf0b90a434f3"],"_edited":"2026-12-04T09:54:00.000Z"},
+{"url":"https://www.notion.so/42c752f1f8bc808dbfc8e599539e7810","Nome":"cheatsheet python","Tipologia":"Cheatsheet","Corso":["https://www.notion.so/2a0752f1f8bc8176bb7ccf0b90a434f3"],"_edited":"2026-12-04T09:53:00.000Z"},
+{"url":"https://www.notion.so/42c752f1f8bc808f930ccbbf3285ebc4","Nome":"","Corso":[],"_edited":"2026-12-04T09:54:00.000Z"},
 {"url":"https://www.notion.so/7dc4983911a44b2ab7d8f9fea6d7c10f","Nome":"20240116","Tipologia":"Esame","Corso":["https://www.notion.so/2a0752f1f8bc8103afefee7a42e11c9b"],"_edited":"2026-09-02T08:10:00.000Z"},
 {"url":"https://www.notion.so/87bbf420097c4ff6983503c0dff4c1eb","Nome":"Esercizio 8.45","Tipologia":"Esercizio","Corso":["https://www.notion.so/2a0752f1f8bc8103afefee7a42e11c9b"],"_edited":"2026-09-02T08:10:00.000Z"},
 {"url":"https://www.notion.so/972b4df4b0cd45f0b53236e372f6b86b","Nome":"esercizio 7.44","Tipologia":"Esercizio","Corso":["https://www.notion.so/2a0752f1f8bc8103afefee7a42e11c9b"],"_edited":"2026-09-02T08:10:00.000Z"},
