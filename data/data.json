@@ -1,6 +1,6 @@
 {
-"generatedAt": "2026-12-12T17:00:43.765Z",
-"hash": "0456b57fa0d8da6de0bb4f67ccab28fb9f5b3e72de15cd237932bfa67cc00de7",
+"generatedAt": "2026-12-13T06:55:24.075Z",
+"hash": "cb17270cded7d0c14cf3f62e7c5ba0d59e18eb915c9475c393853d1ecd3c34ed",
 "atomi": [
 {"url":"https://www.notion.so/04fb7f836c434aba826ffac28758caf8","Nome":"microarchitettura","Tipologia":"Definizione 💡","Tag":["processore","datapath","ISA","memorie interne"],"📚 Corsi":["https://www.notion.so/2af752f1f8bc80459d18d70e066c92cb"],"Sezione":["https://www.notion.so/f820bfbe08c948b2b57577e19bb6c104"],"Revisione Andrea":"__YES__","Revisione Omar":"__YES__","Revisione AI":"__NO__","_edited":"2026-11-26T00:10:00.000Z"},
 {"url":"https://www.notion.so/071d53bcfccb4597a4e23c3cf5e18791","Nome":"CMP (compare) in ARMv7","Tipologia":"Definizione 💡","Tag":["confrontare","costrutto","assembly","assembler","comparazione"],"📚 Corsi":["https://www.notion.so/2af752f1f8bc80459d18d70e066c92cb"],"Sezione":["https://www.notion.so/825e9c73947d46989e310445d68d3bc5"],"Revisione Andrea":"__YES__","Revisione Omar":"__YES__","Revisione AI":"__NO__","_edited":"2026-11-23T15:19:00.000Z"},
@@ -1600,7 +1600,7 @@
 {"url":"https://www.notion.so/400752f1f8bc806bb4ebe943ea7a3602","Nome":"Fantasanremo","Tipologia":"Esame","Corso":["https://www.notion.so/f38cff5063bf4cd2b670311bc7c6b642"],"_edited":"2026-11-08T17:38:00.000Z"},
 {"url":"https://www.notion.so/400752f1f8bc807890a3c91f4c709fab","Nome":"ConCorto","Tipologia":"Esame","Corso":["https://www.notion.so/f38cff5063bf4cd2b670311bc7c6b642"],"_edited":"2026-10-27T13:31:00.000Z"},
 {"url":"https://www.notion.so/400752f1f8bc80a1b18af2d4be8c0514","Nome":"Testo_Greencity","Tipologia":"Esame","Corso":["https://www.notion.so/f38cff5063bf4cd2b670311bc7c6b642"],"_edited":"2026-10-21T07:29:00.000Z"},
-{"url":"https://www.notion.so/400752f1f8bc80b2b820ede60614602d","Nome":"cenaDiClasse","Tipologia":"Esame","Corso":["https://www.notion.so/f38cff5063bf4cd2b670311bc7c6b642"],"_edited":"2026-10-27T13:30:00.000Z"},
+{"url":"https://www.notion.so/400752f1f8bc80b2b820ede60614602d","Nome":"cenaDiClasse","Tipologia":"Esame","Corso":["https://www.notion.so/f38cff5063bf4cd2b670311bc7c6b642"],"_edited":"2026-12-12T18:32:00.000Z"},
 {"url":"https://www.notion.so/400752f1f8bc80c1b483f314b5e841d9","Nome":"CasoDiStudio_GreenCity_gennaio2025","Tipologia":"Esame","Corso":["https://www.notion.so/f38cff5063bf4cd2b670311bc7c6b642"],"_edited":"2026-11-08T08:32:00.000Z"},
 {"url":"https://www.notion.so/400752f1f8bc80d1abe0ecbe0fb3020f","Nome":"CasoDiStudio_settembre2025_campoScout","Tipologia":"Esame","Corso":["https://www.notion.so/f38cff5063bf4cd2b670311bc7c6b642"],"_edited":"2026-10-21T07:27:00.000Z"},
 {"url":"https://www.notion.so/400752f1f8bc80efb9ebcbd243807998","Nome":"MercatinoNatale","Tipologia":"Esame","Corso":["https://www.notion.so/f38cff5063bf4cd2b670311bc7c6b642"],"_edited":"2026-11-08T08:32:00.000Z"},
