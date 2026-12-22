@@ -1,6 +1,6 @@
 {
-"generatedAt": "2026-12-21T19:13:04.308Z",
-"hash": "abe91dd887f48459a233fdb7ebae58bc160ac47902fae99a96f2db5b78eba98b",
+"generatedAt": "2026-12-22T16:57:57.763Z",
+"hash": "974b8c7f288545f2cd16ae8890cc23cb9ee1b341048de44d142d7106d2cae0ea",
 "atomi": [
 {"url":"https://www.notion.so/04fb7f836c434aba826ffac28758caf8","Nome":"microarchitettura","Tipologia":"Definizione 💡","Tag":["processore","datapath","ISA","memorie interne"],"📚 Corsi":["https://www.notion.so/2af752f1f8bc80459d18d70e066c92cb"],"Sezione":["https://www.notion.so/f820bfbe08c948b2b57577e19bb6c104"],"Revisione Andrea":"__YES__","Revisione Omar":"__YES__","Revisione AI":"__NO__","_edited":"2026-11-26T00:10:00.000Z"},
 {"url":"https://www.notion.so/071d53bcfccb4597a4e23c3cf5e18791","Nome":"CMP (compare) in ARMv7","Tipologia":"Definizione 💡","Tag":["confrontare","costrutto","assembly","assembler","comparazione"],"📚 Corsi":["https://www.notion.so/2af752f1f8bc80459d18d70e066c92cb"],"Sezione":["https://www.notion.so/825e9c73947d46989e310445d68d3bc5"],"Revisione Andrea":"__YES__","Revisione Omar":"__YES__","Revisione AI":"__NO__","_edited":"2026-11-23T15:19:00.000Z"},
@@ -1664,7 +1664,7 @@
 {"url":"https://www.notion.so/42c752f1f8bc805faef5e58840ba7b5c","Nome":"cheatsheet java","Tipologia":"Cheatsheet","Corso":["https://www.notion.so/2a0752f1f8bc8176bb7ccf0b90a434f3"],"_edited":"2026-12-04T09:54:00.000Z"},
 {"url":"https://www.notion.so/42c752f1f8bc808dbfc8e599539e7810","Nome":"cheatsheet python","Tipologia":"Cheatsheet","Corso":["https://www.notion.so/2a0752f1f8bc8176bb7ccf0b90a434f3"],"_edited":"2026-12-04T09:53:00.000Z"},
 {"url":"https://www.notion.so/43d752f1f8bc800fb95cd4ec7726c6f1","Nome":"frullato RO","Tipologia":"Appunti","Corso":["https://www.notion.so/2a0752f1f8bc8166b6afd26436958985"],"_edited":"2026-12-21T15:44:00.000Z"},
-{"url":"https://www.notion.so/43d752f1f8bc80c6b921d343d0bba842","Nome":"svolgimento esame - trasporti","Tipologia":"Esame","Corso":["https://www.notion.so/3c3752f1f8bc8024ac99f6e42e0e6a98"],"_edited":"2026-12-21T16:36:00.000Z"},
+{"url":"https://www.notion.so/43d752f1f8bc80c6b921d343d0bba842","Nome":"svolgimento esame - trasporti","Tipologia":"Esame","Corso":["https://www.notion.so/3c3752f1f8bc8024ac99f6e42e0e6a98"],"_edited":"2026-12-22T13:42:00.000Z"},
 {"url":"https://www.notion.so/972b4df4b0cd45f0b53236e372f6b86b","Nome":"esercizio 7.44","Tipologia":"Esercizio","Corso":["https://www.notion.so/2a0752f1f8bc8103afefee7a42e11c9b"],"_edited":"2026-09-02T08:10:00.000Z"},
 {"url":"https://www.notion.so/b502077b9fa347b1bc753e3b04fec173","Nome":"appello 08/05/2023","Tipologia":"Esame","Corso":["https://www.notion.so/2a0752f1f8bc8103afefee7a42e11c9b"],"_edited":"2026-09-02T08:10:00.000Z"}
 ]
